@@ -264,6 +264,29 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
+// Inline colour identity with a compact mana-symbol tooltip.
+.guild {
+  display: inline-block;
+}
+
+.guild__name {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.guild__preview {
+  width: max-content;
+  display: flex;
+  gap: 0.125rem;
+  align-items: center;
+  padding: 0.3rem 0.45rem 0.25rem;
+  border-radius: 999px;
+  background: var(--color-background, #fff);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
 // Flippable variant for double-faced cards
 .cardname--flippable {
   .cardname__faces {

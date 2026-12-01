@@ -1,0 +1,37 @@
+{{- $name := .Get 0 | default (.Get "name") -}}
+{{- if not $name -}}{{- errorf "guild shortcode: missing guild name (page %q)" .Page.RelPermalink -}}{{- end -}}
+
+{{- $guilds := dict
+  "azorius" (slice "W" "U")
+  "dimir" (slice "U" "B")
+  "rakdos" (slice "B" "R")
+  "gruul" (slice "R" "G")
+  "selesnya" (slice "G" "W")
+  "orzhov" (slice "W" "B")
+  "izzet" (slice "U" "R")
+  "golgari" (slice "B" "G")
+  "boros" (slice "R" "W")
+  "simic" (slice "G" "U")
+  "bant" (slice "W" "U" "G")
+  "esper" (slice "W" "U" "B")
+  "grixis" (slice "U" "B" "R")
+  "jund" (slice "B" "R" "G")
+  "naya" (slice "R" "G" "W")
+  "abzan" (slice "W" "B" "G")
+  "jeskai" (slice "U" "R" "W")
+  "sultai" (slice "B" "G" "U")
+  "mardu" (slice "R" "W" "B")
+  "temur" (slice "G" "U" "R")
+-}}
+{{- $key := lower $name -}}
+{{- $colors := index $guilds $key -}}
+{{- if not $colors -}}
+  {{- errorf "guild shortcode: unknown guild %q (page %q)" $name .Page.RelPermalink -}}
+{{- else -}}
+  <span class="cardname guild">
+    <span class="cardname__link guild__name">{{ $name }}</span>
+    <span class="cardname__preview guild__preview" aria-hidden="true">
+      {{- range $colors }}<i class="ms ms-{{ . | lower }} ms-cost ms-shadow" aria-label="{{ . }}"></i>{{ end -}}
+    </span>
+  </span>
+{{- end -}}

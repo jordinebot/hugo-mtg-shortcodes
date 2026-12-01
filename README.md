@@ -7,6 +7,7 @@ A standalone Hugo Module that ships **Magic: The Gathering shortcodes** — inli
 ## What's inside
 
 - **`mana`** — inline mana symbols rendered from a `{W}{U}{B}{R}{G}` cost string. Uses the Mana icon font.
+- **`guild`** — inline colour-group name with a hover tooltip showing its mana symbols. Supports the ten Ravnica guilds and ten three-colour groups (including Bant and Temur).
 - **`tier`** — inline tier-list ratings such as `S`, `A+`, or `B-`, rendered as compact coloured squares.
 - **`set`** — inline expansion symbols rendered from an MTG set code. Uses the Keyrune icon font.
 - **`set-name`** — an inline set symbol and set name linked to its Scryfall set page.
@@ -70,6 +71,16 @@ Inside your theme's `main.scss`, import the shortcode styles:
 Hugo's module mounts will make the file resolvable. This single import pulls in all shortcode styles.
 
 ## Usage
+
+### `guild`
+
+Render a colour-group name inline; hovering over it shows the corresponding mana symbols:
+
+```md
+The {{</* guild "Bant" */>}} shard favours creatures, while {{</* guild "Temur" */>}} combines ferocity and magic.
+```
+
+Names are case-insensitive. Supported two-colour guilds are Azorius, Boros, Dimir, Golgari, Gruul, Izzet, Orzhov, Rakdos, Selesnya, and Simic. Supported three-colour groups are Abzan, Bant, Esper, Grixis, Jeskai, Jund, Mardu, Naya, Sultai, and Temur.
 
 ### `mana`
 
