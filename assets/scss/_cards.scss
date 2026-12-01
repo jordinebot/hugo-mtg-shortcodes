@@ -264,11 +264,8 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
-// Inline colour identity with a compact mana-symbol tooltip.
-.guild {
-  display: inline-block;
-}
-
+// Inline colour identity with a compact mana-symbol tooltip. The guild
+// wrapper stays inline so spaces after it remain visible at narrow widths.
 .guild__name {
   text-decoration: underline;
   text-decoration-style: dotted;
