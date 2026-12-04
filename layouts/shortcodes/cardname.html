@@ -1,15 +1,19 @@
 {{- $name := .Get "name" | default (.Get 0) -}}
 {{- $set := .Get "set" -}}
+{{- $collectorNumber := .Get "collector_number" | default (.Get 2) -}}
 {{- $label := .Get "label" | default (.Get 1) -}}
 {{- if and $name (in $name "|") -}}
   {{- $parts := split $name "|" -}}
   {{- $name = index $parts 0 | strings.TrimSpace -}}
-  {{- $set = index $parts 1 | strings.TrimSpace -}}
+  {{- $set = $set | default (index $parts 1 | strings.TrimSpace) -}}
+  {{- if and (ge (len $parts) 3) (not $collectorNumber) -}}
+    {{- $collectorNumber = index $parts 2 | strings.TrimSpace -}}
+  {{- end -}}
   {{- $label = $label | default (.Get 1) -}}
 {{- end -}}
 {{- if not $name -}}{{- errorf "cardname shortcode: missing card name (page %q)" .Page.RelPermalink -}}{{- end -}}
 
-{{- $result := partial "scryfall-card.html" (dict "name" $name "set" $set) -}}
+{{- $result := partial "scryfall-card.html" (dict "name" $name "set" $set "collector_number" $collectorNumber) -}}
 {{- $data := $result.card -}}
 
 {{- if not $data -}}

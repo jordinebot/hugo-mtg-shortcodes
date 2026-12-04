@@ -7,6 +7,9 @@
 {{- with .set -}}
   {{- $key = printf "%s|%s" $key (. | strings.TrimSpace | lower) -}}
 {{- end -}}
+{{- with .collector_number -}}
+  {{- $key = printf "%s|%s" $key (. | strings.TrimSpace | lower) -}}
+{{- end -}}
 {{- $card := false -}}
 {{- with index $index.names $key -}}
   {{- $card = index $index.cards . -}}

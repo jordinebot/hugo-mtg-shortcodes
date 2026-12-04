@@ -12,9 +12,9 @@ import time
 import urllib.error
 import urllib.request
 
-SCHEMA = 3
+SCHEMA = 4
 HEADERS = {'User-Agent': 'hugo-mtg-shortcodes (+https://github.com/jordinebot/hugo-mtg-shortcodes)', 'Accept': 'application/json'}
-FIELDS = ('name', 'scryfall_uri', 'image_uris', 'card_faces', 'mana_cost', 'cmc', 'colors', 'type_line', 'set')
+FIELDS = ('name', 'scryfall_uri', 'image_uris', 'card_faces', 'mana_cost', 'cmc', 'colors', 'type_line', 'set', 'collector_number')
 
 
 def key(name):
@@ -53,7 +53,11 @@ def build_index(cards):
             names.add(card['flavor_name'])
         names.update(face['flavor_name'] for face in card.get('card_faces', []) if face.get('flavor_name'))
         for name in names:
-            for lookup in (key(name), key(name) + '|' + card['set'].lower()):
+            base = key(name)
+            set_code = card['set'].lower()
+            lookups = (base, f'{base}|{set_code}',
+                       f'{base}|{set_code}|{str(card.get("collector_number", "")).lower()}')
+            for lookup in lookups:
                 if lookup not in ranks or rank > ranks[lookup]:
                     ranks[lookup] = rank
                     selected[lookup] = slim

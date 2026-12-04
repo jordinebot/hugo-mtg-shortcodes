@@ -153,7 +153,7 @@ Full card preview with image, name (linked to Scryfall), and type line:
 {{</* card "Hymn to Tourach|fem" */>}} {{/* pin to a specific printing */}}
 ```
 
-Use `|<set-code>` to lock the printing (otherwise the local index selects a printing). For double-faced cards, a flip button appears in the corner of the card art.
+Use `|<set-code>` to lock the set (otherwise the local index selects a printing). Append `|<collector-number>` to select a specific printing within that set, or use the named `set` and `collector_number` parameters. For example, `{{</* card "Card Name|sos|45" */>}}` and `{{</* card name="Card Name" set="sos" collector_number="45" */>}}` select the same printing. For double-faced cards, a flip button appears in the corner of the card art.
 
 ### `cardname`
 
@@ -162,6 +162,7 @@ Inline card name reference with a hover preview:
 ```md
 The classic {{</* cardname "Brainstorm" */>}} sees play in cube, legacy, and pauper alike.
 {{</* cardname "Tamiyo, Inquisitive Student|mh3" */>}} {{/* specific printing for DFCs */}}
+{{</* cardname name="Emeritus of Ideation" set="sos" collector_number="45" */>}} {{/* specific printing within a set */}}
 {{</* cardname "Teferi, Time Raveler|war" "Teferi" */>}} {{/* custom visible label */}}
 ```
 
@@ -336,8 +337,9 @@ to refresh data during a long-running development server session.
 
 The script combines Default Cards (for set-specific printings, face names and
 alternate flavor names) with Oracle Cards (for Scryfall’s recognizable default
-printing for each card). Unqualified names use Oracle Cards; `|set-code` lookups
-continue to use the requested printing from Default Cards. The parser supports
+printing for each card). Unqualified names use Oracle Cards; `|set-code` and
+`|set-code|collector-number` lookups continue to use the requested printing
+from Default Cards. The parser supports
 compressed JSONL and the legacy JSON array. The processed snapshot lives in `~/.cache/hugo-mtg-scryfall-v1`, shared by local
 sites. GitHub caches are separate per repository. Fresh snapshots are reused for
 24 hours without network access. After that, one metadata request checks for an
@@ -354,7 +356,9 @@ Lookups use exact names (case-insensitive, trimmed), including individual face
 names. Correct misspellings previously accepted by fuzzy API searches. A missing
 name or set produces a warning with the lookup key and snapshot date; there is no
 online fallback. Without a set, the default display printing follows Scryfall’s Oracle Cards
-selection. Use `|set-code` to select a set explicitly.
+selection. Use `|set-code` to select a set explicitly, or
+`|set-code|collector-number` to select one printing within that set. Named
+`set` and `collector_number` parameters provide the same selection.
 
 Run offline regression tests with:
 
