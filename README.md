@@ -18,6 +18,7 @@ A standalone Hugo Module that ships **Magic: The Gathering shortcodes** — inli
 - **`match`** — tournament-match callout with round number, both players, deck names + links, and a coloured win/loss/draw chip.
 - **`draft`** — draft-summary callout with draft index, set code (linked to Scryfall), deck colours, winrate, and match record.
 - **`season`** — season summary with ranks, draft record, win rate, and Arena currency balances.
+- **`mastery`** — set mastery progress card with cover art, pass status, and level progress.
 
 Card-backed shortcodes read a local index prepared from [Scryfall bulk data](https://scryfall.com/docs/api/bulk-data). Run the preparation step below before Hugo.
 
@@ -257,6 +258,16 @@ Season summary card with optional ranked records, draft statistics, and gem/toke
 ```
 
 When `drafts`, `wins`, and `losses` are provided, the card displays all three totals and calculates the win rate as `wins / (wins + losses)`. The draft statistics are optional, so existing season shortcodes remain valid without them.
+
+### `mastery`
+
+Set mastery progress card. The optional `image` parameter names an image resource in the page bundle where the shortcode is used:
+
+```md
+{{</* mastery set="FIN" title="Final Fantasy" level="42" max="60" pass="true" image="cover.webp" drafts="8" quick-drafts="2" sealed="1" */>}}
+```
+
+The image is rendered above the progress details, followed by the optional event counts. `drafts`, `quick-drafts`, and `sealed` show how many events of each type were played. Draft and Sealed counts appear when any event count is provided; Quick Draft appears only when its count is greater than zero. Other optional parameters are `set` (set code and Scryfall link), `level` (defaults to `0`), `max` (defaults to `60`), `pass` (`true` for Mastery Pass), `ongoing` (`true` for the ongoing indicator), and `title` (defaults to the localized Set Mastery label).
 
 ### `draft`
 

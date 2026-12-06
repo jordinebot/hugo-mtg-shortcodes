@@ -3,6 +3,10 @@
 {{- $max     := .Get "max"   | default 60 | int -}}
 {{- $pass    := eq (.Get "pass") "true" -}}
 {{- $ongoing := eq (.Get "ongoing") "true" -}}
+{{- $drafts := .Get "drafts" | default 0 | int -}}
+{{- $quickDrafts := .Get "quick-drafts" | default 0 | int -}}
+{{- $sealed := .Get "sealed" | default 0 | int -}}
+{{- $hasEvents := or (.Get "drafts") (or (.Get "quick-drafts") (.Get "sealed")) -}}
 
 {{- $pct := 0.0 -}}
 {{- if gt $max 0 -}}
@@ -12,8 +16,18 @@
 {{- $labelTitle := .Get "title" | default (i18n "mtg_mastery_title") | default "Set Mastery" -}}
 {{- $labelPass  := i18n "mtg_mastery_pass"  | default "Mastery Pass" -}}
 {{- $labelFree  := i18n "mtg_mastery_free"  | default "Free Track" -}}
+{{- $image := false -}}
+{{- with .Get "image" -}}
+  {{- $image = $.Page.Resources.GetMatch . -}}
+{{- end -}}
 
 <div class="mastery">
+  {{- with $image -}}
+    {{- $displayImage := .Resize "1200x q82 webp" -}}
+    <figure class="mastery__image">
+      <img src="{{ $displayImage.RelPermalink }}" width="{{ $displayImage.Width }}" height="{{ $displayImage.Height }}" alt="{{ $.Get "title" | default $.Page.Title }}" loading="lazy" decoding="async">
+    </figure>
+  {{- end -}}
   <header class="mastery__head">
     {{- with $set -}}
       <span class="mastery__set-group">
@@ -33,4 +47,11 @@
     </div>
     <span class="mastery__levels">{{ $level }}<span aria-hidden="true"> / </span><span class="mastery__max">{{ $max }}</span></span>
   </div>
+  {{- if $hasEvents }}
+    <div class="mastery__events{{ if gt $quickDrafts 0 }} mastery__events--with-quick-draft{{ end }}">
+      <div class="mastery__event"><span class="mastery__event-label">{{ i18n "mtg_mastery_draft" | default "Draft" }}</span><span class="mastery__event-count">{{ lang.FormatNumber 0 $drafts }}</span></div>
+      {{- if gt $quickDrafts 0 }}<div class="mastery__event"><span class="mastery__event-label">{{ i18n "mtg_mastery_quick_draft" | default "Quick Draft" }}</span><span class="mastery__event-count">{{ lang.FormatNumber 0 $quickDrafts }}</span></div>{{ end -}}
+      <div class="mastery__event"><span class="mastery__event-label">{{ i18n "mtg_mastery_sealed" | default "Sealed" }}</span><span class="mastery__event-count">{{ lang.FormatNumber 0 $sealed }}</span></div>
+    </div>
+  {{- end }}
 </div>
