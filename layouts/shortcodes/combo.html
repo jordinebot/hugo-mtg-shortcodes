@@ -4,14 +4,16 @@
     {{- $parts := split . "|" -}}
     {{- $name := index $parts 0 | strings.TrimSpace -}}
     {{- $set := "" -}}
+    {{- $collectorNumber := "" -}}
     {{- if gt (len $parts) 1 -}}{{- $set = index $parts 1 | strings.TrimSpace -}}{{- end -}}
-    {{- $items = $items | append (dict "name" $name "set" $set) -}}
+    {{- if gt (len $parts) 2 -}}{{- $collectorNumber = index $parts 2 | strings.TrimSpace -}}{{- end -}}
+    {{- $items = $items | append (dict "name" $name "set" $set "collector_number" $collectorNumber) -}}
   {{- end -}}
 {{- end -}}
 {{- if not $items -}}{{- errorf "combo shortcode: at least one card name required (page %q)" $.Page.RelPermalink -}}{{- end -}}
 <div class="combo combo--{{ len $items }}">
   {{- range $i, $item := $items -}}
-    {{- $result := partial "scryfall-card.html" (dict "name" $item.name "set" $item.set) -}}
+    {{- $result := partial "scryfall-card.html" (dict "name" $item.name "set" $item.set "collector_number" $item.collector_number) -}}
     {{- $data := $result.card -}}
     {{- if not $data -}}
       {{- warnf "combo shortcode: failed to resolve %q: %s" $item.name $result.error -}}

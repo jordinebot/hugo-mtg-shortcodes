@@ -178,6 +178,8 @@ Up to five cards arranged like a fanned hand:
 {{</* combo "Goryo's Vengeance|BOK" "Psychic Frog" "Atraxa, Grand Unifier" */>}}
 ```
 
+Each card name can also include a set code and collector number in `Name|SET|number` format, such as `{{</* combo "Card A|SET|42" "Card B|SET|99" */>}}`.
+
 Hovering a single card lifts it forward and spreads the others aside. Card count is auto-detected — the layout shifts depending on whether you pass 1, 2, 3, 4, or 5 cards.
 
 ### `deck`
