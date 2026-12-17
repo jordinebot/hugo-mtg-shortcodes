@@ -5,8 +5,27 @@ set -euo pipefail
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 version="${1:-}"
 
+if [[ "${version}" == "--latest" ]]; then
+  # The updater downloads GitHub tags, so resolve the latest stable GitHub
+  # release from the same source (npm publication can lag behind).
+  if ! release_json="$(curl --fail --silent --show-error --location --retry 2 \
+    --connect-timeout 5 --max-time 20 \
+    --header 'Accept: application/vnd.github+json' \
+    "${KEYRUNE_GITHUB_RELEASE_URL:-https://api.github.com/repos/andrewgioia/keyrune/releases/latest}")" ||
+    ! version="$(printf '%s' "${release_json}" | python3 -c 'import json, sys; print(json.load(sys.stdin)["tag_name"].removeprefix("v"))')" ||
+    [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    echo "Keyrune update: could not resolve the latest GitHub release; keeping vendored assets." >&2
+    exit 0
+  fi
+  pinned_version="$(tr -d '[:space:]' < "${root_dir}/KEYRUNE_VERSION")"
+  if [[ "${version}" == "${pinned_version}" ]]; then
+    echo "Keyrune ${version} is current."
+    exit 0
+  fi
+fi
+
 if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-  echo "Usage: $0 <version>" >&2
+  echo "Usage: $0 <version> | --latest" >&2
   echo "Example: $0 3.20.0" >&2
   exit 2
 fi

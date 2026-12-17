@@ -52,10 +52,10 @@ fetch_npm_version() {
 
 latest_version=""
 release_source=""
-if latest_version="$(fetch_npm_version)" && [[ -n "${latest_version}" ]]; then
-  release_source="npm"
-elif latest_version="$(fetch_github_version)" && [[ -n "${latest_version}" ]]; then
+if latest_version="$(fetch_github_version)" && [[ -n "${latest_version}" ]]; then
   release_source="GitHub"
+elif latest_version="$(fetch_npm_version)" && [[ -n "${latest_version}" ]]; then
+  release_source="npm"
 fi
 
 if [[ -z "${latest_version}" ]]; then
